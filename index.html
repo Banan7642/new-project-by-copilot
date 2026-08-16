@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urban Threads | Clothes Store</title>
+  <style>
+    :root {
+      --bg: #f7f5f2;
+      --surface: #ffffff;
+      --text: #1f1f1f;
+      --muted: #6b7280;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --border: #e5e7eb;
+      --sale: #be123c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    .container {
+      width: min(1100px, 92vw);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    nav ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      padding: 4rem 0 3rem;
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      align-items: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.8rem;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      line-height: 1.15;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin: 0 0 1.3rem;
+      max-width: 50ch;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 0.65rem 1.2rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+
+    .hero-banner {
+      background: linear-gradient(145deg, #134e4a, #0f766e);
+      color: #fff;
+      border-radius: 1rem;
+      padding: 2rem;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 12px 32px rgba(2, 8, 23, 0.18);
+    }
+
+    .section-title {
+      margin: 0 0 1rem;
+      font-size: 1.5rem;
+    }
+
+    .filters {
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .chip.active {
+      color: #fff;
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      padding-bottom: 3rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-image {
+      height: 150px;
+      background: #ede9fe;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+    }
+
+    .card-body {
+      padding: 0.9rem;
+      display: grid;
+      gap: 0.6rem;
+      flex: 1;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .card small {
+      color: var(--muted);
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .price {
+      font-weight: 700;
+    }
+
+    .sale {
+      color: var(--sale);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .cart {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 1rem 0 1.3rem;
+      position: sticky;
+      bottom: 0;
+    }
+
+    .cart-content {
+      display: flex;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .cart-summary {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.3rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div class="brand">Urban Threads</div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#deals">Deals</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Modern everyday wear for every season.</h1>
+        <p>
+          Discover premium essentials, trending outfits, and curated collections for men and women.
+          Fresh arrivals weekly with secure checkout and fast delivery.
+        </p>
+        <div>
+          <button class="btn btn-primary" type="button" onclick="document.getElementById('shop').scrollIntoView({ behavior: 'smooth' })">Shop Now</button>
+          <button class="btn btn-secondary" type="button" onclick="setFilter('All')">View All</button>
+        </div>
+      </div>
+      <aside class="hero-banner" id="deals" aria-label="Current offer">
+        <strong>Weekend Deal</strong>
+        <div style="font-size:1.4rem; font-weight:700;">Up to 40% off</div>
+        <span>On jackets, knitwear and accessories.</span>
+      </aside>
+    </section>
+
+    <section id="shop" aria-labelledby="shop-title">
+      <h2 id="shop-title" class="section-title">Featured Products</h2>
+      <div class="filters" role="group" aria-label="Filter products by category">
+        <button class="chip active" type="button" data-filter="All">All</button>
+        <button class="chip" type="button" data-filter="Men">Men</button>
+        <button class="chip" type="button" data-filter="Women">Women</button>
+        <button class="chip" type="button" data-filter="Accessories">Accessories</button>
+      </div>
+      <div id="product-grid" class="products-grid" aria-live="polite"></div>
+      <p id="empty-state" class="visually-hidden">No products found for this filter.</p>
+    </section>
+  </main>
+
+  <section class="cart" aria-label="Cart summary">
+    <div class="container cart-content">
+      <p class="cart-summary" id="cart-summary">Cart: 0 item(s) • $0.00</p>
+      <button class="btn btn-primary" type="button">Proceed to Checkout</button>
+    </div>
+  </section>
+
+  <footer id="collections">
+    New arrivals every week • Support available 24/7 • Urban Threads
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: "Classic Denim Jacket", category: "Men", price: 79.99, sale: true, icon: "🧥" },
+      { id: 2, name: "Relaxed Cotton Hoodie", category: "Women", price: 49.99, sale: false, icon: "👚" },
+      { id: 3, name: "Tailored Chino Pants", category: "Men", price: 59.99, sale: false, icon: "👖" },
+      { id: 4, name: "Layered Gold Necklace", category: "Accessories", price: 24.99, sale: true, icon: "📿" },
+      { id: 5, name: "Oversized Blazer", category: "Women", price: 89.99, sale: false, icon: "🧥" },
+      { id: 6, name: "Canvas Tote Bag", category: "Accessories", price: 29.99, sale: false, icon: "👜" }
+    ];
+
+    let currentFilter = "All";
+    let cartCount = 0;
+    let cartTotal = 0;
+
+    function currency(value) {
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const emptyState = document.getElementById("empty-state");
+      const visibleProducts = currentFilter === "All"
+        ? products
+        : products.filter((product) => product.category === currentFilter);
+
+      grid.innerHTML = visibleProducts.map((product) => `
+        <article class="card">
+          <div class="card-image" aria-hidden="true">${product.icon}</div>
+          <div class="card-body">
+            <div>
+              <h3>${product.name}</h3>
+              <small>${product.category}</small>
+            </div>
+            <div class="price-row">
+              <span class="price">${currency(product.price)}</span>
+              ${product.sale ? '<span class="sale">SALE</span>' : ""}
+            </div>
+            <button class="btn btn-secondary" type="button" onclick="addToCart(${product.id})">Add to Cart</button>
+          </div>
+        </article>
+      `).join("");
+
+      emptyState.className = visibleProducts.length ? "visually-hidden" : "";
+      emptyState.textContent = visibleProducts.length ? "" : "No products found for this filter.";
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll(".chip").forEach((button) => {
+        button.classList.toggle("active", button.dataset.filter === filter);
+      });
+      renderProducts();
+    }
+
+    function addToCart(productId) {
+      const product = products.find((item) => item.id === productId);
+      if (!product) return;
+      cartCount += 1;
+      cartTotal += product.price;
+      document.getElementById("cart-summary").textContent = `Cart: ${cartCount} item(s) • ${currency(cartTotal)}`;
+    }
+
+    document.querySelectorAll(".chip").forEach((button) => {
+      button.addEventListener("click", () => setFilter(button.dataset.filter));
+    });
+
+    renderProducts();
+  </script>
+</body>
+</html>
